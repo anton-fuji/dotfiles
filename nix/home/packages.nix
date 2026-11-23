@@ -80,5 +80,6 @@ in
     typos
     gibo
     nkf
+    ccusage
   ] ++ [ nodejs czg ];
 }
