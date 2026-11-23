@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Claude Code status line (Tokyo Night Night)
-# (model)(session)  dir · branch● · ctx ▰▰▱▱ % · $cost · +add -del
+# (model)(session)  dir · branch● · ctx ▰▰▱▱ % · $cost · +add -del · today $x · 󰔛 $block 1h left
 input=$(cat)
 j() { printf '%s' "$input" | jq -r "$1 // empty" 2>/dev/null; }
 
@@ -78,6 +78,17 @@ fi
 [ -n "$cost" ] && out+="${SEP}$(fg "$YELLOW")\$$(printf '%.2f' "$cost")$R"
 if [ -n "$added$removed" ] && [ "${added:-0}${removed:-0}" != "00" ]; then
   out+="${SEP}$(fg "$GREEN")+${added:-0} $(fg "$RED")-${removed:-0}$R"
+fi
+
+# ── ccusage: 今日の合計 · 5時間ブロック ──
+# 出力形式: "🤖 M | 💰 $a session / $b today / $c block (1h 2m left) | 🧠 ..."
+if command -v ccusage >/dev/null 2>&1; then
+  usage=$(printf '%s' "$input" | ccusage statusline --refresh-interval 30 2>/dev/null)
+  today=$(printf '%s' "$usage" | sed -nE 's#.* / (\$[0-9.,]+) today / .*#\1#p')
+  block=$(printf '%s' "$usage" | sed -nE 's#.* today / (\$[0-9.,]+) block \(([^)]*) left\).*#\1#p')
+  left=$(printf '%s' "$usage" | sed -nE 's#.* block \(([^)]*) left\).*#\1#p')
+  [ -n "$today" ] && out+="${SEP}$(fg "$MUTED")today $(fg "$ORANGE")${today}$R"
+  [ -n "$block" ] && out+="${SEP}$(fg "$MUTED")󰔛 $(fg "$CYAN")${block} $(fg "$MUTED")${left}$R"
 fi
 
 printf '%b' "$out"
