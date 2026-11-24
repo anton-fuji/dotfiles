@@ -1,5 +1,6 @@
 // Zellij 風のモード。keys.json の ctrl-p / ctrl-t / ctrl-h / ctrl-s / ctrl-o が
 // それぞれ zj-pane / zj-tab / zj-move / zj-scroll / zj-session を開き、次の 1 キーを受け取る。
+// ctrl-n は zj-resize を開く。
 // stay: true の行は押してもモードに留まる(Esc / Enter / 同じ ctrl キーで抜ける)。
 // 元の割り当ては ~/.config/zellij/config.kdl。Herdr に相当機能が無いものは載せていない。
 // Herdr は mod 外への import を拒否するため、各 zj-* に同じ実ファイルを置く。
@@ -30,6 +31,7 @@ const back = () => {
   if (prev) run("pane.focus", { pane: prev });
 };
 const swap = (direction) => () => run("pane.swap", { direction });
+const resize = (direction, px = 40) => () => run("pane.resize", { direction, px });
 const scroll = (args) => (at) => run("terminal.scroll", { ...args, terminal: at?.terminal ?? undefined });
 const worktree = (action, width, height, extra = {}) => (at) =>
   openOverlay({ mod: "worktree", kind: "dialog", width, height, props: { space: at?.space, folder: at?.cwd, action, ...extra } });
@@ -78,6 +80,22 @@ const MODES = {
       { on: ["j", "down"], show: "j ↓", label: "ペインを下と入れ替え", stay: true, run: swap("down") },
       { on: ["k", "up"], show: "k ↑", label: "ペインを上と入れ替え", stay: true, run: swap("up") },
       { on: ["l", "right"], show: "l →", label: "ペインを右と入れ替え", stay: true, run: swap("right") },
+    ],
+  },
+  // pane.resize はペインを伸ばすのではなく、最寄りの境界をその方向へ動かす(ドラッグと同じ)。
+  // Zellij の Increase / Decrease とは違い、h で左の境界も右の境界も左へ寄る。
+  resize: {
+    title: "RESIZE",
+    leave: "ctrl-n",
+    rows: [
+      { on: ["h", "left"], show: "h ←", label: "境界を左へ", stay: true, run: resize("left") },
+      { on: ["j", "down"], show: "j ↓", label: "境界を下へ", stay: true, run: resize("down") },
+      { on: ["k", "up"], show: "k ↑", label: "境界を上へ", stay: true, run: resize("up") },
+      { on: ["l", "right"], show: "l →", label: "境界を右へ", stay: true, run: resize("right") },
+      { on: ["shift-h", "shift-left"], show: "H", label: "境界を左へ大きく", stay: true, run: resize("left", 160) },
+      { on: ["shift-j", "shift-down"], show: "J", label: "境界を下へ大きく", stay: true, run: resize("down", 160) },
+      { on: ["shift-k", "shift-up"], show: "K", label: "境界を上へ大きく", stay: true, run: resize("up", 160) },
+      { on: ["shift-l", "shift-right"], show: "L", label: "境界を右へ大きく", stay: true, run: resize("right", 160) },
     ],
   },
   scroll: {
