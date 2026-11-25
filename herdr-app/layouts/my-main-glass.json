@@ -119,11 +119,11 @@
                   "lone": true,
                   "border": {
                     "width": 1,
-                    "color": "#A9B8E020"
+                    "color": "#49336F70"
                   },
                   "focus": {
                     "width": 1,
-                    "color": "#7AA2F766"
+                    "color": "#9B6BD2A0"
                   },
                   "header": {
                     "content": {

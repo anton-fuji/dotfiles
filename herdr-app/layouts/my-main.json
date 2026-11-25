@@ -111,11 +111,11 @@
                   "lone": true,
                   "border": {
                     "width": 1,
-                    "color": "border"
+                    "color": "#49336F"
                   },
                   "focus": {
                     "width": 1,
-                    "color": "accent"
+                    "color": "#9B6BD2"
                   },
                   "header": {
                     "content": {
