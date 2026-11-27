@@ -1,5 +1,5 @@
-// Zellij 風のモード。keys.json の ctrl-p / ctrl-t / ctrl-h / ctrl-s / ctrl-o が
-// それぞれ zj-pane / zj-tab / zj-move / zj-scroll / zj-session を開き、次の 1 キーを受け取る。
+// Zellij 風のモード。keys.json の ctrl-p / ctrl-t / ctrl-h / ctrl-o が
+// それぞれ zj-pane / zj-tab / zj-move / zj-session を開き、次の 1 キーを受け取る。
 // ctrl-n は zj-resize を開く。
 // stay: true の行は押してもモードに留まる(Esc / Enter / 同じ ctrl キーで抜ける)。
 // 元の割り当ては ~/.config/zellij/config.kdl。Herdr に相当機能が無いものは載せていない。
@@ -32,7 +32,6 @@ const back = () => {
 };
 const swap = (direction) => () => run("pane.swap", { direction });
 const resize = (direction, px = 40) => () => run("pane.resize", { direction, px });
-const scroll = (args) => (at) => run("terminal.scroll", { ...args, terminal: at?.terminal ?? undefined });
 const worktree = (action, width, height, extra = {}) => (at) =>
   openOverlay({ mod: "worktree", kind: "dialog", width, height, props: { space: at?.space, folder: at?.cwd, action, ...extra } });
 
@@ -96,20 +95,6 @@ const MODES = {
       { on: ["shift-j", "shift-down"], show: "J", label: "境界を下へ大きく", stay: true, run: resize("down", 160) },
       { on: ["shift-k", "shift-up"], show: "K", label: "境界を上へ大きく", stay: true, run: resize("up", 160) },
       { on: ["shift-l", "shift-right"], show: "L", label: "境界を右へ大きく", stay: true, run: resize("right", 160) },
-    ],
-  },
-  scroll: {
-    title: "SCROLL",
-    leave: "ctrl-s",
-    rows: [
-      { on: ["k", "up"], show: "k ↑", label: "1 行上", stay: true, run: scroll({ lines: -1 }) },
-      { on: ["j", "down"], show: "j ↓", label: "1 行下", stay: true, run: scroll({ lines: 1 }) },
-      { on: ["u"], show: "u", label: "半ページ上", stay: true, run: scroll({ pages: -0.5 }) },
-      { on: ["d"], show: "d", label: "半ページ下", stay: true, run: scroll({ pages: 0.5 }) },
-      { on: ["h", "left", "pageup", "ctrl-b"], show: "h ← ^b", label: "1 ページ上", stay: true, run: scroll({ pages: -1 }) },
-      { on: ["l", "right", "pagedown", "ctrl-f"], show: "l → ^f", label: "1 ページ下", stay: true, run: scroll({ pages: 1 }) },
-      { on: ["s"], show: "s", label: "検索", run: () => run("terminal.search", {}) },
-      { on: ["ctrl-c"], show: "^c", label: "最下部へ戻って終了", run: scroll({ to: "bottom" }) },
     ],
   },
   session: {

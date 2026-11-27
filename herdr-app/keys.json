@@ -60,7 +60,6 @@
     "ctrl-p": "mod.open:zj-pane",
     "ctrl-t": "mod.open:zj-tab",
     "ctrl-h": "mod.open:zj-move",
-    "ctrl-s": "mod.open:zj-scroll",
     "ctrl-o": "mod.open:zj-session",
     "ctrl-n": "mod.open:zj-resize",
     "alt-h": "pane.go:left",
