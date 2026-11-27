@@ -3,6 +3,7 @@
 *
 
 !.gitignore
+!.gitattributes
 !README.md
 !justfile
 !flake.nix

@@ -1,0 +1,7 @@
+# GitHub の言語バー(linguist)の集計から外す。
+# zj-*/mode.js は zj-pane/mode.js と同じ内容のコピー(Herdr が mod 外 import を拒否するため)。
+herdr-app/mods/zj-move/mode.js linguist-vendored
+herdr-app/mods/zj-resize/mode.js linguist-vendored
+herdr-app/mods/zj-scroll/mode.js linguist-vendored
+herdr-app/mods/zj-session/mode.js linguist-vendored
+herdr-app/mods/zj-tab/mode.js linguist-vendored
