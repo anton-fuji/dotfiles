@@ -89,10 +89,6 @@
 !yazi/
 !yazi/**
 
-!zed/
-!zed/settings.json
-!zed/keymap.json
-
 !zellij/
 !zellij/config.kdl
 !zellij/layouts/

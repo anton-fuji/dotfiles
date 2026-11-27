@@ -28,7 +28,6 @@
       "stats"
       "visual-studio-code"
       "wezterm"
-      "zed"
       "zoom"
     ];
   };
