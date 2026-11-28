@@ -28,3 +28,9 @@ switch:
 
 update:
     nix flake update
+
+# zj-pane/mode.js を正として、ほかの zj-*/mode.js に配る。
+# Herdr は mod 外への import を拒否するため、各 mod に同じファイルを置いている。
+herdr-sync:
+    @for d in herdr-app/mods/zj-*/; do [[ "$d" == */zj-pane/ ]] || command cp herdr-app/mods/zj-pane/mode.js "$d"mode.js; done
+    @md5 -q herdr-app/mods/zj-*/mode.js | sort -u | wc -l | grep -qx ' *1' && echo "synced: $(ls -d herdr-app/mods/zj-*/ | wc -l | tr -d ' ') mods"
