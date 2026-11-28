@@ -2,12 +2,13 @@
 
 # Dotfiles
 
-**A macOS development environment tuned around Nix, Neovim, WezTerm, and fast terminal workflows.**
+**A macOS development environment tuned around Nix, Neovim, WezTerm, Herdr, and fast terminal workflows.**
 
 <p>
   <img src="https://img.shields.io/badge/Nix-0f172a?style=for-the-badge&logo=nixos&logoColor=7EBAE4" alt="Nix">
   <img src="https://img.shields.io/badge/Neovim-0f191f?style=for-the-badge&logo=neovim&logoColor=57A143" alt="Neovim">
   <img src="https://img.shields.io/badge/WezTerm-111827?style=for-the-badge&logo=wezterm&logoColor=white" alt="WezTerm">
+  <img src="https://img.shields.io/badge/Herdr-1e1b2e?style=for-the-badge" alt="Herdr">
   <img src="https://img.shields.io/badge/Zellij-101820?style=for-the-badge&logo=windowsterminal&logoColor=white" alt="Zellij">
 </p>
 
@@ -44,7 +45,7 @@ Gopher design by Renée French. Reference wallpaper by
 | --- | --- |
 | System | Nix, nix-darwin, Home Manager |
 | Editor | Neovim nightly, Lua, LSP, Treesitter, Telescope |
-| Terminal | WezTerm, Zellij, Starship, Fish |
+| Terminal | WezTerm, Herdr, Zellij, Starship, Fish |
 | UI | Fastfetch |
 | CLI | GitHub CLI, lazygit, ghq, ripgrep, fd, fzf, eza, bat, zoxide |
 | Files | Yazi, htop, btop |
@@ -56,6 +57,10 @@ Gopher design by Renée French. Reference wallpaper by
 - `nvim/` contains the editor configuration, split into options, keybinds, extensions, LSP, and templates.
 - `wezterm/` keeps terminal appearance, keymaps, transparency, and background
   behavior isolated; `bar.wezterm` renders the themed tab and status bars.
+- `herdr-app/` configures Herdr, the desktop app for terminals and coding agents:
+  layouts, theme, keys, and mods. The `zj-*` mods recreate Zellij's pane, tab,
+  move, resize, and session modes; edit `zj-pane/mode.js` and run
+  `just herdr-sync` to copy it to the others.
 - `zellij/` provides modal terminal multiplexing with explicit pane/tab workflows.
 - `yazi/` configures the terminal file manager's keybindings and theme.
 
@@ -138,11 +143,14 @@ Gopher design by Renée French. Reference wallpaper by
 │   └── home/
 ├── nvim/
 ├── wezterm/
+├── herdr-app/
 ├── zellij/
 ├── yazi/
 ├── fish/
 ├── btop/
 ├── fastfetch/
+├── claude/
+├── scripts/
 └── img/
 ```
 
@@ -176,6 +184,7 @@ just dry-run  # show what Nix would build/fetch
 just build    # build the darwin system closure
 just switch   # apply the darwin configuration
 just update   # update flake.lock
+just herdr-sync  # copy herdr zj-pane/mode.js to the other zj-* mods
 ```
 
 ## Notes
