@@ -1,6 +1,6 @@
 import { View, div } from "gpui-kit";
 import { v_flex, h_flex, InputState, Input, Scrollbar, v_virtual_list } from "gpui-base";
-import { spaces, panes, focused, exec, readTextFile, watchFolder, theme, settings } from "herdr";
+import { spaces, panes, focused, exec, readTextFile, watchFolder, theme, settings, window } from "herdr";
 
 function location() {
   const space = spaces().find((s) => s.active), f = focused();
@@ -53,7 +53,19 @@ export default class Changes extends View {
     this.input.on("focus", (_e, cx) => { this.typing = true; cx.notify(); });
     this.input.on("blur", (_e, cx) => { this.typing = false; cx.notify(); });
     this.refresh(cx);
-    cx.timer.every(10000, (cx) => this.refresh(cx));
+    // Herdr は隠れた mod のタイマーも止めないので、ここでは git を直接走らせない。
+    // 古いと印を付けて再描画を頼むだけにし、render(表示中のときだけ呼ばれる)で更新する。
+    // フォルダ監視があるローカルは取りこぼし対策の 60 秒、監視のないリモートは 10 秒。
+    cx.timer.every(10000, (cx) => {
+      this.ticks = (this.ticks ?? 0) + 1;
+      if (this.watched && this.ticks % 6) return;
+      this.markStale(cx);
+    });
+  }
+
+  markStale(cx) {
+    this.stale = true;
+    if (window()?.visible) cx.notify();
   }
 
   watch(root, cx) {
@@ -63,7 +75,7 @@ export default class Changes extends View {
       try {
         while (this.watched === root) {
           await watchFolder(root);
-          if (this.watched === root) this.refresh(cx);
+          if (this.watched === root) this.markStale(cx);
         }
       } catch { this.watched = null; }
     });
@@ -71,6 +83,7 @@ export default class Changes extends View {
 
   refresh(cx) {
     if (this.loading || this.busy) return;
+    this.stale = false;
     const { cwd, on } = location(), context = key();
     if (context !== this.context) {
       this.context = context; this.root = null; this.files = []; this.open = null;
@@ -191,7 +204,7 @@ export default class Changes extends View {
   }
 
   render(cx) {
-    if (key() !== this.context) this.refresh(cx);
+    if (this.stale || key() !== this.context) this.refresh(cx);
     const t = theme(), d = diffColors(t), add = this.files.reduce((n, f) => n + f.add, 0), del = this.files.reduce((n, f) => n + f.del, 0);
     const enabled = Boolean(this.message.trim() && this.root && !this.busy && !this.loading);
     return v_flex().id("changes").size_full().min_h(0).rounded(10).overflow_hidden().bg(t.background).border_1().border_color(t.border).text_color(t.foreground).text_size(13).track_focus(this.handle)
