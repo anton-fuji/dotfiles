@@ -53,6 +53,7 @@ const MODES = {
       { on: ["r", "n"], show: "r n", label: "右に分割", run: () => run("pane.split", { direction: "right" }) },
       { on: ["d"], show: "d", label: "下に分割", run: () => run("pane.split", { direction: "down" }) },
       { on: ["f"], show: "f", label: "ズーム切り替え", run: () => run("pane.zoom", {}) },
+      { on: ["c"], show: "c", label: "ペイン名を変更", run: (at) => run("pane.rename", { pane: at?.pane }) },
       { on: ["x"], show: "x", label: "ペインを閉じる", run: () => run("pane.close", {}) },
     ],
   },
